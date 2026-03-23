@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LG Contact Us — Concept A Enhanced with Animations</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --lg-red: #A50034;
+  --lg-red-light: #C8003C;
+  --lg-bg: #F4F0EB;
+  --lg-card: #F0ECE5;
+  --lg-text: #1A1A1A;
+  --lg-text-muted: #6B6B6B;
+  --lg-border: #D8D4CC;
+  --imsg-green: #34C759;
+  --imsg-green-dark: #248A3D;
+  --imsg-bg: #E6F9ED;
+  --chat-bg: #FFF0F2;
+  --amber-bg: #FFF3D6;
+  --amber-text: #8B6914;
+}
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--lg-bg);
+  color: var(--lg-text);
+}
+/* =========== ANNOTATIONS BAR =========== */
+.anim-legend {
+  background: #1A1A1A;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #333;
+  position: sticky; top: 0; z-index: 100;
+}
+.anim-legend-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+.anim-tag {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.anim-tag.entry { background: rgba(165,0,52,0.15); color: #ff6b8a; }
+.anim-tag.shimmer { background: rgba(52,199,89,0.15); color: #5fd97e; }
+.anim-tag.pulse { background: rgba(88,86,214,0.15); color: #9b99e8; }
+.anim-tag.float { background: rgba(255,159,10,0.15); color: #ffb84d; }
+.anim-tag .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.anim-tag.entry .dot { background: #ff6b8a; }
+.anim-tag.shimmer .dot { background: #5fd97e; }
+.anim-tag.pulse .dot { background: #9b99e8; }
+.anim-tag.float .dot { background: #ffb84d; }
+/* =========== LG HEADER =========== */
+.lg-header {
+  background: #fff;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e1da;
+}
+.lg-logo { display: flex; align-items: center; gap: 24px; }
+.lg-logo svg { width: 40px; height: 40px; }
+.lg-nav { display: flex; gap: 20px; }
+.lg-nav span { font-size: 13px; color: var(--lg-text-muted); font-weight: 500; }
+.breadcrumb { padding: 12px 32px; font-size: 12px; color: var(--lg-text-muted); }
+/* =========== PAGE =========== */
+.page-content { padding: 0 32px 40px; max-width: 1080px; margin: 0 auto; }
+.page-title { font-size: 32px; font-weight: 700; margin-bottom: 6px; }
+.page-subtitle { font-size: 14px; color: var(--lg-text-muted); margin-bottom: 28px; }
+/* =========== 1. STAGGERED ENTRY ANIMATIONS =========== */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-entry {
+  opacity: 0;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-entry-1 { animation-delay: 0.1s; }
+.anim-entry-2 { animation-delay: 0.25s; }
+.anim-entry-3 { animation-delay: 0.4s; }
+.anim-entry-4 { animation-delay: 0.55s; }
+/* =========== 2. BUTTON SHIMMER SWEEP =========== */
+@keyframes shimmerSweep {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.15) 40%,
+    rgba(255,255,255,0.35) 50%,
+    rgba(255,255,255,0.15) 60%,
+    transparent 100%
+  );
+  animation: shimmerSweep 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+  pointer-events: none;
+}
+/* =========== 3. PULSE GLOW RING =========== */
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes pulseRing2 {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.pulse-glow-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+.pulse-glow-wrapper::before,
+.pulse-glow-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 2px solid var(--imsg-green);
+  animation: pulseRing 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.pulse-glow-wrapper::after {
+  animation: pulseRing2 2.4s ease-out infinite;
+  animation-delay: 0.6s;
+}
+/* =========== 4. FLOATING PHONE ICON =========== */
+@keyframes floatBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-anim {
+  animation: floatBounce 3s ease-in-out infinite;
+}
+/* =========== 5. TYPING DOTS =========== */
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: 8px;
+}
+.typing-dots span {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+/* =========== 6. BADGE PULSE =========== */
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.badge-pulse {
+  animation: badgePulse 2s ease-in-out infinite;
+  display: inline-block;
+}
+/* =========== 7. ANIMATED GRADIENT BORDER (AMB card) =========== */
+@keyframes borderGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(52,199,89,0.2), inset 0 0 8px rgba(52,199,89,0.05);
+    border-color: rgba(52,199,89,0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(52,199,89,0.35), inset 0 0 12px rgba(52,199,89,0.08);
+    border-color: rgba(52,199,89,0.55);
+  }
+}
+.glow-border {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+/* =========== 8. SHINE SWEEP ON "NEW" BADGE =========== */
+@keyframes badgeShineSweep {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.badge-shine {
+  background: linear-gradient(
+    90deg,
+    #1A1A1A 0%,
+    #1A1A1A 35%,
+    #444 50%,
+    #1A1A1A 65%,
+    #1A1A1A 100%
+  );
+  background-size: 200% 100%;
+  animation: badgeShineSweep 3s linear infinite;
+}
+/* =========== iOS DETECTION BANNER =========== */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ios-detect-banner {
+  background: var(--amber-bg);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--amber-text);
+  border: 1px solid rgba(139,105,20,0.15);
+  opacity: 0;
+  animation: slideDown 0.5s ease-out forwards;
+  animation-delay: 0.8s;
+}
+/* =========== HERO BANNER =========== */
+.hero-banner {
+  background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+  border-radius: 20px;
+  padding: 36px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -10%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(165,0,52,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -40%; right: 30%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(52,199,89,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+/* =========== HERO OPTIONS =========== */
+.hero-option {
+  padding: 24px;
+  border-radius: 14px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+.hero-option:hover {
+  transform: translateY(-2px);
+}
+.hero-option.chat-option {
+  background: rgba(165,0,52,0.08);
+  border: 1px solid rgba(165,0,52,0.2);
+}
+.hero-option.amb-option {
+  background: rgba(52,199,89,0.06);
+  border: 1.5px solid rgba(52,199,89,0.3);
+}
+.hero-or {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #333;
+  border: 2px solid #555;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: #aaa;
+  z-index: 2;
+}
+/* =========== SHARED =========== */
+.card-icon {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.card-icon.red { background: var(--lg-red); }
+.card-title { font-size: 20px; font-weight: 700; color: var(--lg-text); margin-bottom: 6px; }
+.card-desc { font-size: 13px; color: var(--lg-text-muted); line-height: 1.5; margin-bottom: 20px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-lg-red { background: var(--lg-red); color: #fff; }
+.btn-lg-red:hover { background: var(--lg-red-light); }
+.btn-imsg { background: var(--imsg-green); color: #fff; }
+.btn-imsg:hover { background: var(--imsg-green-dark); }
+.btn-outline { background: transparent; color: var(--lg-text); border: 1.5px solid var(--lg-border); }
+.btn-outline:hover { background: rgba(0,0,0,0.04); }
+.amb-phone-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #86E89B, #34C759);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(52,199,89,0.3);
+}
+.badge-new {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #fff;
+}
+/* =========== SECONDARY CARDS =========== */
+.card-grid { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.contact-card {
+  background: var(--lg-card);
+  border-radius: 16px;
+  padding: 28px;
+  border: 1.5px solid transparent;
+  transition: all 0.2s;
+}
+.contact-card:hover { border-color: var(--lg-border); }
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lg-text);
+  text-decoration: none;
+  margin-top: 12px;
+}
+.arrow-link svg { transition: transform 0.15s; }
+.arrow-link:hover svg { transform: translateX(3px); }
+/* =========== ANNOTATION CALLOUTS =========== */
+.callout {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+.callout-box {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout-num {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+/* =========== BOTTOM NOTES =========== */
+.anim-notes {
+  max-width: 1080px;
+  margin: 0 auto 40px;
+  padding: 0 32px;
+}
+.anim-notes h3 {
+  font-size: 18px; font-weight: 700; margin-bottom: 16px;
+}
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.note-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid var(--lg-border);
+}
+.note-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff;
+  margin-bottom: 12px;
+}
+.note-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.note-card p { font-size: 12px; color: var(--lg-text-muted); line-height: 1.6; }
+.note-source { font-size: 11px; color: var(--lg-text-muted); margin-top: 8px; font-style: italic; }
+/* =========== REPLAY BUTTON =========== */
+.replay-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--lg-border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--lg-text);
+  margin-bottom: 28px;
+  transition: all 0.15s;
+}
+.replay-btn:hover { background: var(--lg-card); }
+.replay-btn svg { transition: transform 0.3s; }
+.replay-btn:hover svg { transform: rotate(-360deg); }
+@media (max-width: 700px) {
+  .hero-banner, .card-grid, .notes-grid { grid-template-columns: 1fr; }
+  .anim-legend { overflow-x: auto; flex-wrap: nowrap; }
+}
+</style>
+</head>
+<body>
+<!-- ANIMATION LEGEND BAR -->
+<div class="anim-legend">
+  <span class="anim-legend-title">Animations used</span>
+  <span class="anim-tag entry"><span class="dot"></span> Staggered entry</span>
+  <span class="anim-tag shimmer"><span class="dot"></span> Shimmer sweep</span>
+  <span class="anim-tag pulse"><span class="dot"></span> Pulse glow ring</span>
+  <span class="anim-tag float"><span class="dot"></span> Float + breathe</span>
+</div>
+<!-- LG HEADER -->
+<div class="lg-header">
+  <div class="lg-logo">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#A50034"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="DM Sans,sans-serif">LG</text></svg>
+    <div class="lg-nav"><span>Shop</span><span>Support</span><span>Business</span></div>
+  </div>
+</div>
+<div class="breadcrumb">Home / Support / Contact</div>
+<div class="page-content">
+  <h1 class="page-title">Contact Us</h1>
+  <p class="page-subtitle">Choose your preferred way to get help — instantly.</p>
+  <!-- REPLAY BUTTON -->
+  <button class="replay-btn" onclick="replayAnimations()">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1.5 7a5.5 5.5 0 019.5-3.75M12.5 7a5.5 5.5 0 01-9.5 3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 1v2.5h-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11v-2.5h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Replay animations
+  </button>
+  <!-- iOS DETECTION BANNER — animation: slide down with delay -->
+  <div class="ios-detect-banner" id="ios-banner">
+    <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" stroke="#8B6914" stroke-width="1.5"/><path d="M9 5v4M9 12h.01" stroke="#8B6914" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>We detected you're on an <strong>iPhone</strong> — try Apple Messages for a native messaging experience.</span>
+  </div>
+  <!-- ====== HERO DUAL BANNER ====== -->
+  <div class="hero-banner anim-entry anim-entry-1" id="hero-banner" style="position:relative;">
+    <!-- CHAT OPTION -->
+    <div class="hero-option chat-option">
+      <div class="card-icon red" style="margin-bottom:12px;">
+        <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 5h12c1 0 2 1 2 2v6c0 1-1 2-2 2h-3l-3 3-3-3H4c-1 0-2-1-2-2V7c0-1 1-2 2-2z" stroke="#fff" stroke-width="1.5"/><circle cx="7" cy="10" r="1" fill="#fff"/><circle cx="10" cy="10" r="1" fill="#fff"/><circle cx="13" cy="10" r="1" fill="#fff"/></svg>
+      </div>
+      <div class="card-title" style="color:#fff;font-size:18px;">
+        Chat with Us
+        <!-- TYPING DOTS animation -->
+        <span class="typing-dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="card-desc" style="color:rgba(255,255,255,0.6);font-size:12px;">24/7 AI-powered support chat — get immediate answers right here on lg.com</div>
+      <button class="btn btn-lg-red btn-shimmer">Chat Now</button>
+    </div>
+    <!-- OR DIVIDER -->
+    <div class="hero-or">or</div>
+    <!-- AMB OPTION — with animated glow border -->
+    <div class="hero-option amb-option glow-border" id="amb-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <!-- FLOATING phone icon -->
+        <div class="amb-phone-icon float-anim">
+          <svg viewBox="0 0 28 28" fill="none" width="28" height="28"><path d="M7.5 2h13a2.5 2.5 0 012.5 2.5v19a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 015 23.5v-19A2.5 2.5 0 017.5 2z" stroke="#fff" stroke-width="1.5"/><path d="M11 22h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M9 6h4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5"/></svg>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="card-title" style="color:#fff;font-size:18px;margin-bottom:0;">Apple Messages</span>
+            <!-- NEW badge with shimmer shine + pulse scale -->
+            <span class="badge-new badge-shine badge-pulse">New</span>
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;">iPhone &amp; iPad</div>
+        </div>
+      </div>
+      <div class="card-desc" style="color:rgba(255,255,255,0.6);font-size:12px;">Continue conversations from your iPhone's Messages app — pick up where you left off, anytime</div>
+      <!-- CTA with pulse glow ring + shimmer sweep -->
+      <div class="pulse-glow-wrapper">
+        <button class="btn btn-imsg btn-shimmer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12.2 8.4c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.3 1 8.4.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.6.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4-.1-.1-2.6-1.2-2.6-3.3z" fill="white"/><path d="M10 2.5c.6-.7 1-1.7.9-2.5-.9 0-2 .6-2.6 1.3-.6.6-1 1.6-.9 2.5.9.1 1.9-.5 2.6-1.3z" fill="white"/></svg>
+          Message on iPhone
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- SECONDARY CARDS — staggered entry -->
+  <div class="card-grid">
+    <div class="contact-card anim-entry anim-entry-2">
+      <div class="card-title" style="font-size:17px;">Text Us</div>
+      <div class="card-desc">Get support via text messaging from LG support.</div>
+      <button class="btn btn-outline">Text Now</button>
+    </div>
+    <div class="contact-card anim-entry anim-entry-2">
+      <div class="card-title" style="font-size:17px;">Shopping Help</div>
+      <div class="card-desc">Our team is ready to help with your purchase.</div>
+      <a class="arrow-link" href="#">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L8 4m3 3L8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="contact-card anim-entry anim-entry-3">
+      <div class="card-title" style="font-size:17px;">WhatsApp Support</div>
+      <div class="card-desc">Scan the QR code with your phone to connect.</div>
+      <a class="arrow-link" href="#">Open WhatsApp <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L8 4m3 3L8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="contact-card anim-entry anim-entry-3">
+      <div class="card-title" style="font-size:17px;">Contact Us via Social</div>
+      <div class="card-desc">Tweet or message us on Facebook @LGUSSupport.</div>
+      <a class="arrow-link" href="#">Go to social <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L8 4m3 3L8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</div>
+<!-- ====== ANIMATION NOTES ====== -->
+<div class="anim-notes">
+  <h3>Animation breakdown</h3>
+  <div class="notes-grid">
+    <div class="note-card">
+      <div class="note-num" style="background:var(--lg-red);">1</div>
+      <h4>Staggered entry slide-up</h4>
+      <p>Hero banner and secondary cards cascade in with staggered delays (0.1s → 0.55s), creating a cinematic reveal that guides the eye from primary to secondary options. Uses <code>cubic-bezier(0.16, 1, 0.3, 1)</code> for a natural deceleration.</p>
+      <div class="note-source">Inspired by modern SaaS hero sections with sequential fade-in reveals.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-num" style="background:var(--imsg-green);">2</div>
+      <h4>Button shimmer sweep</h4>
+      <p>A subtle light streak sweeps across both CTA buttons every 3 seconds, catching the eye without being distracting. The 1.5s initial delay ensures the entry animation completes first.</p>
+      <div class="note-source">Based on CSS linear-gradient shine effects used in premium e-commerce CTAs.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-num" style="background:#5856D6;">3</div>
+      <h4>Pulse glow ring</h4>
+      <p>Two expanding rings pulse outward from the AMB button, creating a "ripple" effect that draws attention. The staggered 0.6s delay between rings creates depth. This is the strongest attention signal — reserved only for AMB.</p>
+      <div class="note-source">Adapted from notification pulse patterns and CTA glow ring effects.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-num" style="background:#FF9F0A;">4</div>
+      <h4>Floating icon + breathing border</h4>
+      <p>The phone icon gently floats up and down (3s cycle), while the AMB card border glows and dims in a breathing rhythm. Together they create an "alive" feel that signals this is the new, exciting option.</p>
+      <div class="note-source">Inspired by floating CTA patterns and animated gradient border effects.</div>
+    </div>
+  </div>
+</div>
+<script>
+function replayAnimations() {
+  // Reset all entry animations
+  document.querySelectorAll('.anim-entry').forEach(el => {
+    el.style.animation = 'none';
+    el.offsetHeight; // trigger reflow
+    el.style.animation = '';
+  });
+  // Reset iOS banner
+  const banner = document.getElementById('ios-banner');
+  banner.style.animation = 'none';
+  banner.offsetHeight;
+  banner.style.animation = '';
+}
+</script>
+</body>
+</html>
